@@ -1,0 +1,1501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CelebColab | Welcome to CelebColab</title>
+  <meta
+    name="description"
+    content="CelebColab helps businesses grow by connecting them with the right creators."
+  >
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Manrope:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+  <style>
+    :root {
+      --blue: #0b1f3a;
+      --purple: #6c4cf1;
+      --orange: #ff7a18;
+      --text: #f7f8ff;
+      --muted: #c8d4f5;
+      --panel: rgba(255, 255, 255, 0.1);
+      --panel-strong: rgba(255, 255, 255, 0.14);
+      --border: rgba(255, 255, 255, 0.16);
+      --shadow: 0 22px 52px rgba(2, 8, 20, 0.28);
+      --success: #90f5c3;
+      --danger: #ffb18a;
+      --radius-xl: 16px;
+      --radius-lg: 16px;
+      --radius-md: 8px;
+      --max-width: 1080px;
+      --gradient: linear-gradient(135deg, var(--blue), var(--purple));
+      --button-gradient: linear-gradient(135deg, var(--purple), var(--orange));
+      --button-blue: linear-gradient(135deg, #123765, #2353a0);
+      --button-purple: linear-gradient(135deg, #5b38e6, #8a63ff);
+      --button-orange: linear-gradient(135deg, #ff7a18, #ff9a4d);
+      --soft-shadow: 0 18px 45px rgba(2, 8, 20, 0.24);
+      --button-shadow: 0 14px 30px rgba(2, 8, 20, 0.24);
+      --focus-ring: 0 0 0 4px rgba(108, 76, 241, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Manrope", sans-serif;
+      color: var(--text);
+      background: linear-gradient(135deg, #0b1f3a, #6c4cf1);
+      overflow-x: hidden;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(var(--max-width), calc(100% - 1.5rem));
+      margin: 0 auto;
+    }
+
+    .section {
+      padding: 1.9rem 0;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      text-align: center;
+    }
+
+    .hero-inner {
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.5rem 0.95rem;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--muted);
+      font-size: 0.84rem;
+      margin-bottom: 0.7rem;
+      backdrop-filter: blur(12px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    h1,
+    h2,
+    h3 {
+      margin: 0;
+      font-family: "Space Grotesk", sans-serif;
+      line-height: 1.05;
+    }
+
+    h1 {
+      font-size: clamp(2.35rem, 6vw, 4.2rem);
+      letter-spacing: -0.04em;
+    }
+
+    .hero-primary {
+      margin: 0.7rem auto 0;
+      max-width: 42rem;
+      font-size: clamp(1rem, 1.9vw, 1.14rem);
+      color: var(--text);
+    }
+
+    .hero-subtext {
+      margin: 0.45rem 0 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .action-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.6rem;
+      margin-top: 1.15rem;
+    }
+
+    .big-button,
+    .submit-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      border: 0;
+      border-radius: 12px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 0.01em;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease, border-color 0.3s ease, opacity 0.3s ease;
+    }
+
+    .big-button {
+      min-width: 180px;
+      min-height: 52px;
+      padding: 0.82rem 1.2rem;
+      background: rgba(255, 255, 255, 0.08);
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: var(--button-shadow);
+      backdrop-filter: blur(12px);
+    }
+
+    .big-button:hover,
+    .big-button:focus-visible,
+    .submit-button:hover,
+    .submit-button:focus-visible {
+      transform: translateY(-2px) scale(1.05);
+      outline: none;
+    }
+
+    .big-button.business-open-trigger {
+      background: var(--button-blue);
+      box-shadow: 0 16px 34px rgba(18, 55, 101, 0.35);
+    }
+
+    .big-button.creator-open-trigger {
+      background: var(--button-purple);
+      box-shadow: 0 16px 34px rgba(108, 76, 241, 0.32);
+    }
+
+    .big-button.active {
+      border-color: rgba(255, 255, 255, 0.28);
+      box-shadow: 0 20px 38px rgba(2, 8, 20, 0.32);
+    }
+
+    .section-title {
+      font-size: clamp(1.7rem, 3.4vw, 2.45rem);
+      text-align: center;
+      margin-bottom: 0.55rem;
+    }
+
+    .section-text {
+      max-width: 700px;
+      margin: 0 auto;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.95rem;
+      white-space: pre-line;
+    }
+
+    .forms-area {
+      display: flex;
+      justify-content: center;
+      margin-top: 0.75rem;
+    }
+
+    .form-shell {
+      width: min(100%, 405px);
+      min-height: 690px;
+      position: relative;
+    }
+
+    .form-card,
+    .contact-card,
+    .final-card {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--soft-shadow);
+      backdrop-filter: blur(18px);
+    }
+
+    .form-card {
+      width: 100%;
+      min-height: 690px;
+      max-height: 690px;
+      padding: 1rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .form-panel {
+      position: absolute;
+      inset: 1rem;
+      opacity: 0;
+      transform: translateY(18px);
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.28) transparent;
+    }
+
+    .form-panel.active {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .form-panel::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .form-panel::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .form-panel::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+    }
+
+    .form-header {
+      text-align: center;
+      margin-bottom: 0.8rem;
+    }
+
+    .form-header p {
+      margin: 0.3rem 0 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      flex: 1;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .field label {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .field input,
+    .field textarea,
+    .field select {
+      width: 100%;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.07);
+      color: white;
+      min-height: 44px;
+      padding: 0.8rem 0.9rem;
+      font: inherit;
+      outline: none;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .field input::placeholder,
+    .field textarea::placeholder {
+      color: rgba(255, 255, 255, 0.42);
+    }
+
+    .field textarea {
+      resize: vertical;
+      min-height: 82px;
+    }
+
+    .field input:focus,
+    .field textarea:focus,
+    .field select:focus {
+      border-color: rgba(108, 76, 241, 0.9);
+      box-shadow: var(--focus-ring);
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .field.error input,
+    .field.error textarea,
+    .field.error select {
+      border-color: rgba(255, 177, 138, 0.9);
+      box-shadow: 0 0 0 4px rgba(255, 177, 138, 0.14);
+    }
+
+    .platform-group {
+      display: grid;
+      gap: 0.65rem;
+    }
+
+    .checkbox-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.55rem;
+    }
+
+    .check-option {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 0.6rem;
+      padding: 0.82rem 0.9rem;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      cursor: pointer;
+      transition: border-color 0.3s ease, background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .check-option:has(input:checked) {
+      border-color: rgba(108, 76, 241, 0.55);
+      background: rgba(108, 76, 241, 0.16);
+      box-shadow: 0 10px 24px rgba(2, 8, 20, 0.16);
+    }
+
+    .check-option:hover {
+      transform: translateY(-1px);
+      border-color: rgba(255, 122, 24, 0.45);
+      background: rgba(255, 255, 255, 0.1);
+      box-shadow: 0 10px 24px rgba(2, 8, 20, 0.16);
+    }
+
+    .check-option input {
+      width: 18px;
+      height: 18px;
+      min-height: 18px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      box-shadow: none;
+      accent-color: var(--purple);
+      margin: 0;
+      flex: 0 0 auto;
+    }
+
+    .check-option span {
+      flex: 1;
+      line-height: 1.3;
+      text-align: left;
+    }
+
+    .platform-details {
+      display: grid;
+      gap: 0.65rem;
+    }
+
+    .platform-card {
+      display: none;
+      gap: 0.65rem;
+      padding: 0.9rem;
+      border-radius: var(--radius-lg);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.28s ease, transform 0.28s ease;
+    }
+
+    .platform-card.active {
+      display: grid;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .platform-card h4 {
+      margin: 0;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 0.95rem;
+    }
+
+    .lead-modal {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      background: rgba(3, 8, 20, 0.72);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+    }
+
+    .lead-modal.open {
+      display: flex;
+    }
+
+    .lead-modal-card {
+      width: min(100%, 430px);
+      max-height: min(88vh, 760px);
+      padding: 1rem;
+      position: relative;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: var(--radius-xl);
+      box-shadow: 0 26px 60px rgba(2, 8, 20, 0.32);
+      backdrop-filter: blur(18px);
+      animation: modalFade 0.25s ease;
+    }
+
+    .lead-modal-scroll {
+      max-height: calc(min(88vh, 760px) - 2rem);
+      overflow-y: auto;
+      padding-right: 0.15rem;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.28) transparent;
+    }
+
+    .lead-modal-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .lead-modal-scroll::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+    }
+
+    .business-scroll {
+      overflow: hidden;
+      max-height: none;
+      padding-right: 0;
+    }
+
+    .lead-close {
+      position: absolute;
+      top: 0.8rem;
+      right: 0.8rem;
+      width: 36px;
+      height: 36px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.06);
+      color: white;
+      font: inherit;
+      font-size: 1.1rem;
+      cursor: pointer;
+      z-index: 1;
+    }
+
+    .step-indicator {
+      text-align: center;
+      color: #ffd9bd;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 0.55rem;
+    }
+
+    .step-pane {
+      display: none;
+      gap: 0.58rem;
+      animation: modalFade 0.25s ease;
+    }
+
+    .step-pane.active {
+      display: grid;
+    }
+
+    .radio-group {
+      display: grid;
+      gap: 0.55rem;
+    }
+
+    .radio-option {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 0.6rem;
+      padding: 0.82rem 0.9rem;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      cursor: pointer;
+      transition: border-color 0.3s ease, transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .radio-option:has(input:checked) {
+      border-color: rgba(255, 122, 24, 0.55);
+      background: rgba(255, 122, 24, 0.14);
+      box-shadow: 0 10px 24px rgba(2, 8, 20, 0.16);
+    }
+
+    .radio-option:hover {
+      transform: translateY(-1px);
+      border-color: rgba(108, 76, 241, 0.45);
+      background: rgba(255, 255, 255, 0.1);
+      box-shadow: 0 10px 24px rgba(2, 8, 20, 0.16);
+    }
+
+    .radio-option input {
+      width: 18px;
+      height: 18px;
+      min-height: 18px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      box-shadow: none;
+      accent-color: var(--orange);
+      margin: 0;
+      flex: 0 0 auto;
+    }
+
+    .radio-option span {
+      flex: 1;
+      line-height: 1.3;
+      text-align: left;
+    }
+
+    .step-navigation {
+      display: flex;
+      gap: 0.65rem;
+      margin-top: 0.4rem;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-navigation.single-action {
+      justify-content: center;
+    }
+
+    .step-button {
+      min-height: 50px;
+      flex: 1 1 0;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.06);
+      color: white;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .step-button:hover,
+    .step-button:focus-visible {
+      transform: translateY(-2px) scale(1.05);
+      outline: none;
+      border-color: rgba(255, 255, 255, 0.22);
+      box-shadow: 0 12px 24px rgba(2, 8, 20, 0.18);
+    }
+
+    .error-text {
+      min-height: 0.95rem;
+      color: var(--danger);
+      font-size: 0.78rem;
+    }
+
+    .submit-button {
+      min-height: 50px;
+      margin-top: 0.25rem;
+      background: var(--button-orange);
+      color: white;
+      border-radius: 12px;
+      box-shadow: 0 16px 32px rgba(255, 122, 24, 0.28);
+    }
+
+    .step-navigation .submit-button {
+      flex: 1 1 0;
+      margin-top: 0;
+    }
+
+    .step-navigation.single-action #business-next,
+    .step-navigation.single-action #business-submit {
+      max-width: 220px;
+      flex: 0 1 220px;
+    }
+
+    .final-card .submit-button {
+      min-width: 180px;
+    }
+
+    .success-message {
+      display: none;
+      text-align: center;
+      padding: 0.9rem 1rem;
+      border-radius: var(--radius-md);
+      background: rgba(144, 245, 195, 0.1);
+      border: 1px solid rgba(144, 245, 195, 0.22);
+      color: var(--success);
+      font-size: 0.86rem;
+    }
+
+    .success-message.show {
+      display: block;
+    }
+
+    .contact-wrap,
+    .final-wrap {
+      display: flex;
+      justify-content: center;
+      margin-top: 0.75rem;
+    }
+
+    .contact-card,
+    .final-card {
+      width: min(100%, 580px);
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .contact-email {
+      margin: 0.7rem 0 1rem;
+      font-weight: 700;
+      color: #ffd7b4;
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes drift {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(0, 18px, 0) scale(1.05); }
+    }
+
+    @keyframes modalFade {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero {
+        min-height: auto;
+        padding-top: 3.3rem;
+        padding-bottom: 1.7rem;
+      }
+
+      .section {
+        padding: 1.8rem 0;
+      }
+
+      .big-button {
+        width: 100%;
+        min-width: 0;
+      }
+
+      .checkbox-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .form-shell {
+        min-height: 720px;
+      }
+
+      .form-card {
+        min-height: 720px;
+        max-height: 720px;
+        padding: 0.88rem;
+      }
+
+      .form-panel {
+        inset: 0.88rem;
+      }
+
+      .contact-card,
+      .final-card {
+        padding: 0.9rem;
+      }
+
+      .step-navigation {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="hero section">
+      <div class="container hero-inner fade-in">
+        <div class="tag">CelebColab</div>
+        <h1>Welcome to CelebColab</h1>
+        <p class="hero-primary">
+          We help businesses grow by connecting them with the right creators.
+        </p>
+        <p class="hero-subtext">Simple. Fast. Real results.</p>
+
+        <div class="action-buttons">
+          <button class="big-button business-open-trigger" type="button">
+            I am a Business
+          </button>
+          <button class="big-button creator-open-trigger" type="button">
+            I am a Creator
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container fade-in">
+        <h2 class="section-title">What we do</h2>
+        <p class="section-text">We connect businesses with content creators for promotions.
+
+Businesses can reach the right audience through creators.
+
+Creators can get real brand collaboration opportunities.
+
+No spam. No random messages. Only real work.</p>
+      </div>
+    </section>
+
+    <section class="section" id="forms">
+      <div class="container fade-in">
+        <h2 class="section-title">Get started</h2>
+        <div class="forms-area">
+          <div class="contact-card">
+            <p class="section-text" style="margin-bottom: 0;">Choose Business or Creator above to open the form in one box.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container fade-in">
+        <h2 class="section-title">Contact us</h2>
+        <div class="contact-wrap">
+          <div class="contact-card">
+            <p class="contact-email">contact.celebcolab@gmail.com</p>
+            <form id="contact-form" novalidate>
+              <div class="field">
+                <label for="contact-name">Name</label>
+                <input id="contact-name" name="name" type="text" placeholder="Your name" required>
+                <small class="error-text"></small>
+              </div>
+
+              <div class="field">
+                <label for="contact-email">Email</label>
+                <input id="contact-email" name="email" type="email" placeholder="name@example.com" required>
+                <small class="error-text"></small>
+              </div>
+
+              <div class="field">
+                <label for="contact-message">Message</label>
+                <textarea id="contact-message" name="message" placeholder="Write your message" required></textarea>
+                <small class="error-text"></small>
+              </div>
+
+              <button class="submit-button" type="submit">Send message</button>
+              <div class="success-message" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container fade-in">
+        <div class="final-wrap">
+          <div class="final-card">
+            <h2 class="section-title">Start your first collaboration today</h2>
+            <p class="section-text" style="margin-bottom: 1.5rem;">Join CelebColab and grow step by step.</p>
+            <button class="submit-button business-open-trigger" type="button">
+              Get started
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="lead-modal" id="business-modal" aria-hidden="true">
+    <div class="lead-modal-card">
+      <button class="lead-close" type="button" id="business-close" aria-label="Close business form">x</button>
+      <div class="lead-modal-scroll business-scroll">
+        <div class="form-header">
+          <h3>Grow your business</h3>
+          <p>Simple step-by-step form.</p>
+        </div>
+
+        <form data-form-type="business" novalidate id="business-modal-form">
+          <div class="step-indicator" id="business-step-indicator">Step 1 of 3</div>
+
+          <div class="step-pane active" data-business-step="step-1">
+            <div class="field">
+              <label for="business-name">Name</label>
+              <input id="business-name" name="name" type="text" placeholder="Your name" required>
+              <small class="error-text"></small>
+            </div>
+
+            <div class="field">
+              <label for="business-brand">Business Name</label>
+              <input id="business-brand" name="businessName" type="text" placeholder="Your business name" required>
+              <small class="error-text"></small>
+            </div>
+          </div>
+
+          <div class="step-pane" data-business-step="step-2">
+            <div class="field">
+              <label>What do you need?</label>
+              <div class="radio-group" id="business-service-options">
+                <label class="radio-option" for="service-influencer">
+                  <input id="service-influencer" type="radio" name="businessService" value="influencer">
+                  <span>Influencer Marketing</span>
+                </label>
+                <label class="radio-option" for="service-leads">
+                  <input id="service-leads" type="radio" name="businessService" value="lead-generation">
+                  <span>Lead Generation (Meta Ads)</span>
+                </label>
+                <label class="radio-option" for="service-social">
+                  <input id="service-social" type="radio" name="businessService" value="social-handling">
+                  <span>Social Media Handling</span>
+                </label>
+              </div>
+              <small class="error-text"></small>
+            </div>
+          </div>
+
+          <div class="step-pane" data-business-step="step-3-influencer">
+            <div class="field">
+              <label for="business-platform">Platform</label>
+              <select id="business-platform" name="platform" data-business-required="influencer">
+                <option value="">Select platform</option>
+                <option value="instagram">Instagram</option>
+                <option value="youtube">YouTube</option>
+                <option value="facebook">Facebook</option>
+              </select>
+              <small class="error-text"></small>
+            </div>
+          </div>
+
+          <div class="step-pane" data-business-step="step-4-influencer">
+            <div class="field">
+              <label for="business-budget">Budget <span style="color: var(--muted); font-weight: 500;">Optional</span></label>
+              <input id="business-budget" name="budget" type="text" placeholder="Your budget">
+              <small class="error-text"></small>
+            </div>
+
+            <div class="field">
+              <label for="business-influencers">Number of influencers needed</label>
+              <input id="business-influencers" name="influencerCount" type="text" placeholder="How many influencers?" data-business-required="influencer">
+              <small class="error-text"></small>
+            </div>
+
+            <div class="field">
+              <label for="business-niche">Niche</label>
+              <input id="business-niche" name="niche" type="text" placeholder="Fashion, Food, Tech..." data-business-required="influencer">
+              <small class="error-text"></small>
+            </div>
+
+            <div class="field">
+              <label for="business-followers">Preferred follower range <span style="color: var(--muted); font-weight: 500;">Optional</span></label>
+              <input id="business-followers" name="preferredFollowers" type="text" placeholder="5K-10K, 50K+, etc.">
+              <small class="error-text"></small>
+            </div>
+          </div>
+
+          <div class="step-pane" data-business-step="step-contact">
+            <div class="field">
+              <label for="business-email">Email</label>
+              <input id="business-email" name="email" type="email" placeholder="name@business.com" required>
+              <small class="error-text"></small>
+            </div>
+
+            <div class="field">
+              <label for="business-phone">Phone <span style="color: var(--muted); font-weight: 500;">Optional</span></label>
+              <input id="business-phone" name="phone" type="tel" placeholder="Your phone number">
+              <small class="error-text"></small>
+            </div>
+          </div>
+
+          <div class="step-navigation">
+            <button class="step-button" type="button" id="business-back">Back</button>
+            <button class="step-button" type="button" id="business-next">Next</button>
+            <button class="submit-button" type="submit" id="business-submit" style="display: none;">Submit</button>
+          </div>
+          <div class="success-message" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="lead-modal" id="creator-modal" aria-hidden="true">
+    <div class="lead-modal-card">
+      <button class="lead-close" type="button" id="creator-close" aria-label="Close creator form">x</button>
+      <div class="lead-modal-scroll">
+        <div class="form-header">
+          <h3>Get brand collaborations</h3>
+          <p>Fill the form and submit directly.</p>
+        </div>
+
+        <form data-form-type="creator" novalidate id="creator-modal-form">
+          <div class="field">
+            <label for="creator-name">Name</label>
+            <input id="creator-name" name="name" type="text" placeholder="Your name" required>
+            <small class="error-text"></small>
+          </div>
+
+          <div class="field platform-group">
+            <label>Platform</label>
+            <div class="checkbox-grid" id="platform-options">
+              <label class="check-option" for="platform-instagram">
+                <input id="platform-instagram" type="checkbox" name="platforms" value="instagram">
+                <span>Instagram</span>
+              </label>
+              <label class="check-option" for="platform-youtube">
+                <input id="platform-youtube" type="checkbox" name="platforms" value="youtube">
+                <span>YouTube</span>
+              </label>
+              <label class="check-option" for="platform-facebook">
+                <input id="platform-facebook" type="checkbox" name="platforms" value="facebook">
+                <span>Facebook</span>
+              </label>
+              <label class="check-option" for="platform-others">
+                <input id="platform-others" type="checkbox" name="platforms" value="others">
+                <span>Others</span>
+              </label>
+            </div>
+            <small class="error-text"></small>
+          </div>
+
+          <div class="platform-details">
+            <div class="platform-card" id="instagram-card" data-platform-card="instagram">
+              <h4>Instagram Details</h4>
+              <div class="field">
+                <label for="instagram-username">Instagram Username</label>
+                <input id="instagram-username" name="instagramUsername" type="text" placeholder="@username" data-platform-required="instagram">
+                <small class="error-text"></small>
+              </div>
+              <div class="field">
+                <label for="instagram-link">Instagram Profile Link</label>
+                <input id="instagram-link" name="instagramLink" type="text" placeholder="Instagram profile link" data-platform-required="instagram">
+                <small class="error-text"></small>
+              </div>
+            </div>
+
+            <div class="platform-card" id="youtube-card" data-platform-card="youtube">
+              <h4>YouTube Details</h4>
+              <div class="field">
+                <label for="youtube-name">YouTube Channel Name</label>
+                <input id="youtube-name" name="youtubeName" type="text" placeholder="Your YouTube channel name" data-platform-required="youtube">
+                <small class="error-text"></small>
+              </div>
+              <div class="field">
+                <label for="youtube-link">YouTube Channel Link</label>
+                <input id="youtube-link" name="youtubeLink" type="text" placeholder="YouTube channel link" data-platform-required="youtube">
+                <small class="error-text"></small>
+              </div>
+            </div>
+
+            <div class="platform-card" id="facebook-card" data-platform-card="facebook">
+              <h4>Facebook Details</h4>
+              <div class="field">
+                <label for="facebook-username">Facebook Username</label>
+                <input id="facebook-username" name="facebookUsername" type="text" placeholder="Facebook username" data-platform-required="facebook">
+                <small class="error-text"></small>
+              </div>
+              <div class="field">
+                <label for="facebook-link">Facebook Profile/Page Link</label>
+                <input id="facebook-link" name="facebookLink" type="text" placeholder="Facebook profile or page link" data-platform-required="facebook">
+                <small class="error-text"></small>
+              </div>
+            </div>
+
+            <div class="platform-card" id="others-card" data-platform-card="others">
+              <h4>Others Details</h4>
+              <div class="field">
+                <label for="other-platform-name">Platform Name</label>
+                <input id="other-platform-name" name="otherPlatformName" type="text" placeholder="Enter platform name" data-platform-required="others">
+                <small class="error-text"></small>
+              </div>
+              <div class="field">
+                <label for="other-platform-link">Profile Link</label>
+                <input id="other-platform-link" name="otherPlatformLink" type="text" placeholder="Profile link" data-platform-required="others">
+                <small class="error-text"></small>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="creator-email">Email</label>
+            <input id="creator-email" name="email" type="email" placeholder="name@example.com" required>
+            <small class="error-text"></small>
+          </div>
+
+          <div class="field">
+            <label for="creator-phone">Phone <span style="color: var(--muted); font-weight: 500;">Optional</span></label>
+            <input id="creator-phone" name="phone" type="tel" placeholder="Your phone number">
+            <small class="error-text"></small>
+          </div>
+
+          <div class="field">
+            <label for="creator-category">Niche</label>
+            <input id="creator-category" name="category" type="text" placeholder="Fashion, Fitness, Tech, Food, etc." required>
+            <small class="error-text"></small>
+          </div>
+
+          <div class="field">
+            <label for="creator-followers">Followers</label>
+            <input id="creator-followers" name="followers" type="text" placeholder="1K, 5K, 1000, 25000" required>
+            <small class="error-text"></small>
+          </div>
+
+          <div class="field">
+            <label for="creator-rate">Rate per post or reel <span style="color: var(--muted); font-weight: 500;">Optional</span></label>
+            <input id="creator-rate" name="rate" type="text" placeholder="Your price per post or reel">
+            <small class="error-text"></small>
+          </div>
+
+          <button class="submit-button" type="submit">Submit creator form</button>
+          <div class="success-message" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const formTriggers = document.querySelectorAll(".form-trigger");
+    const businessOpenTriggers = document.querySelectorAll(".business-open-trigger");
+    const creatorOpenTriggers = document.querySelectorAll(".creator-open-trigger");
+    const formPanels = document.querySelectorAll(".form-panel");
+    const leadButtons = document.querySelectorAll(".big-button");
+    const formsSection = document.getElementById("forms");
+    const fadeItems = document.querySelectorAll(".fade-in");
+    const allForms = document.querySelectorAll("form");
+    const creatorForm = document.querySelector('#creator-modal-form');
+    const businessForm = document.querySelector('#business-modal-form');
+    const businessModal = document.getElementById("business-modal");
+    const businessClose = document.getElementById("business-close");
+    const creatorModal = document.getElementById("creator-modal");
+    const creatorClose = document.getElementById("creator-close");
+    const platformCheckboxes = document.querySelectorAll('input[name="platforms"]');
+    const platformCards = document.querySelectorAll("[data-platform-card]");
+    const businessSteps = businessForm ? businessForm.querySelectorAll("[data-business-step]") : [];
+    const businessStepIndicator = document.getElementById("business-step-indicator");
+    const businessBack = document.getElementById("business-back");
+    const businessNext = document.getElementById("business-next");
+    const businessSubmit = document.getElementById("business-submit");
+    const businessServiceRadios = document.querySelectorAll('input[name="businessService"]');
+    let businessCurrentIndex = 0;
+
+    function scrollToForms() {
+      if (formsSection) {
+        formsSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    function activateLeadForm(targetId) {
+      formPanels.forEach((panel) => {
+        panel.classList.toggle("active", panel.id === targetId);
+      });
+
+      leadButtons.forEach((button) => {
+        button.classList.toggle("active", button.dataset.target === targetId);
+      });
+    }
+
+    function openLeadModal(modal) {
+      if (!modal) return;
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+      document.body.classList.add("modal-open");
+    }
+
+    function closeLeadModal(modal) {
+      if (!modal) return;
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+      if (!businessModal?.classList.contains("open") && !creatorModal?.classList.contains("open")) {
+        document.body.classList.remove("modal-open");
+        leadButtons.forEach((button) => button.classList.remove("active"));
+      }
+    }
+
+    function closeAllLeadModals() {
+      closeLeadModal(businessModal);
+      closeLeadModal(creatorModal);
+    }
+
+    function openBusinessModal() {
+      openLeadModal(businessModal);
+    }
+
+    function openCreatorModal() {
+      openLeadModal(creatorModal);
+    }
+
+    function closeCreatorModal() {
+      closeLeadModal(creatorModal);
+    }
+
+    function closeBusinessModal() {
+      closeLeadModal(businessModal);
+    }
+
+    function setLeadButtonsState(type) {
+      leadButtons.forEach((button) => {
+        button.classList.toggle(
+          "active",
+          (type === "business" && button.classList.contains("business-open-trigger")) ||
+          (type === "creator" && button.classList.contains("creator-open-trigger"))
+        );
+      });
+    }
+
+    function updatePlatformCards() {
+      platformCards.forEach((card) => {
+        const platform = card.dataset.platformCard;
+        const checkbox = document.querySelector(`input[name="platforms"][value="${platform}"]`);
+        const isActive = Boolean(checkbox?.checked);
+
+        card.classList.toggle("active", isActive);
+
+        card.querySelectorAll("[data-platform-required]").forEach((input) => {
+          input.required = isActive;
+          if (!isActive) {
+            input.value = "";
+            setFieldError(input.closest(".field"), "");
+          }
+        });
+      });
+
+      if (creatorForm) {
+        const platformField = creatorForm.querySelector(".platform-group");
+        if (platformField) {
+          const hasSelection = Array.from(platformCheckboxes).some((checkbox) => checkbox.checked);
+          if (hasSelection) {
+            setFieldError(platformField, "");
+          }
+        }
+      }
+    }
+
+    function getBusinessService() {
+      return businessForm?.querySelector('input[name="businessService"]:checked')?.value || "";
+    }
+
+    function getBusinessFlow() {
+      const service = getBusinessService();
+      if (service === "influencer") {
+        return ["step-1", "step-2", "step-3-influencer", "step-4-influencer", "step-contact"];
+      }
+      return ["step-1", "step-2", "step-contact"];
+    }
+
+    function renderBusinessStep() {
+      if (!businessForm) return;
+
+      const flow = getBusinessFlow();
+      const currentStep = flow[businessCurrentIndex] || flow[0];
+
+      businessSteps.forEach((step) => {
+        step.classList.toggle("active", step.dataset.businessStep === currentStep);
+      });
+
+      if (businessStepIndicator) {
+        businessStepIndicator.textContent = `Step ${businessCurrentIndex + 1} of ${flow.length}`;
+      }
+
+      if (businessBack) {
+        businessBack.style.display = businessCurrentIndex === 0 ? "none" : "inline-flex";
+      }
+
+      if (businessNext) {
+        businessNext.style.display = businessCurrentIndex === flow.length - 1 ? "none" : "inline-flex";
+      }
+
+      if (businessSubmit) {
+        businessSubmit.style.display = businessCurrentIndex === flow.length - 1 ? "inline-flex" : "none";
+      }
+
+      const businessNav = businessForm.querySelector(".step-navigation");
+      if (businessNav) {
+        businessNav.classList.toggle("single-action", businessCurrentIndex === 0 || businessCurrentIndex === flow.length - 1);
+      }
+    }
+
+    function validateBusinessServiceGroup() {
+      if (!businessForm) return true;
+      const serviceField = businessForm.querySelector("#business-service-options")?.closest(".field");
+      if (!serviceField) return true;
+
+      const selected = getBusinessService();
+      setFieldError(serviceField, selected ? "" : "Select one option.");
+      return Boolean(selected);
+    }
+
+    function validateBusinessCurrentStep() {
+      if (!businessForm) return true;
+
+      const flow = getBusinessFlow();
+      const currentStepName = flow[businessCurrentIndex];
+      const currentStep = businessForm.querySelector(`[data-business-step="${currentStepName}"]`);
+      if (!currentStep) return true;
+
+      let valid = true;
+
+      if (currentStepName === "step-2" && !validateBusinessServiceGroup()) {
+        valid = false;
+      }
+
+      currentStep.querySelectorAll("input, textarea, select").forEach((input) => {
+        if (!validateInput(input)) {
+          valid = false;
+        }
+      });
+
+      return valid;
+    }
+
+    function resetBusinessFlow() {
+      businessCurrentIndex = 0;
+      if (businessForm) {
+        businessForm.querySelectorAll(".field").forEach((field) => setFieldError(field, ""));
+      }
+      renderBusinessStep();
+    }
+
+    formTriggers.forEach((trigger) => {
+      trigger.addEventListener("click", () => {
+        const targetId = trigger.dataset.target || "business-form";
+        activateLeadForm(targetId);
+        scrollToForms();
+      });
+    });
+
+    businessOpenTriggers.forEach((trigger) => {
+      trigger.addEventListener("click", () => {
+        setLeadButtonsState("business");
+        resetBusinessFlow();
+        openBusinessModal();
+      });
+    });
+
+    creatorOpenTriggers.forEach((trigger) => {
+      trigger.addEventListener("click", () => {
+        setLeadButtonsState("creator");
+        openCreatorModal();
+      });
+    });
+
+    platformCheckboxes.forEach((checkbox) => {
+      checkbox.addEventListener("change", () => {
+        updatePlatformCards();
+      });
+    });
+
+    businessServiceRadios.forEach((radio) => {
+      radio.addEventListener("change", () => {
+        validateBusinessServiceGroup();
+        const flow = getBusinessFlow();
+        if (businessCurrentIndex > flow.length - 1) {
+          businessCurrentIndex = flow.length - 1;
+        }
+        renderBusinessStep();
+      });
+    });
+
+    businessBack?.addEventListener("click", () => {
+      if (businessCurrentIndex > 0) {
+        businessCurrentIndex -= 1;
+        renderBusinessStep();
+      }
+    });
+
+    businessNext?.addEventListener("click", () => {
+      if (!validateBusinessCurrentStep()) {
+        const firstError = businessForm?.querySelector('.step-pane.active .field.error input, .step-pane.active .field.error textarea, .step-pane.active .field.error select');
+        firstError?.focus();
+        return;
+      }
+
+      const flow = getBusinessFlow();
+      if (businessCurrentIndex < flow.length - 1) {
+        businessCurrentIndex += 1;
+        renderBusinessStep();
+      }
+    });
+
+    businessClose?.addEventListener("click", closeBusinessModal);
+    creatorClose?.addEventListener("click", closeCreatorModal);
+
+    businessModal?.addEventListener("click", (event) => {
+      if (event.target === businessModal) {
+        closeBusinessModal();
+      }
+    });
+
+    creatorModal?.addEventListener("click", (event) => {
+      if (event.target === creatorModal) {
+        closeCreatorModal();
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && (creatorModal?.classList.contains("open") || businessModal?.classList.contains("open"))) {
+        closeAllLeadModals();
+      }
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14 });
+
+    fadeItems.forEach((item) => observer.observe(item));
+
+    const validators = {
+      email(value) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
+      },
+      phone(value) {
+        return value.trim() === "" || /^[\d+\-\s()]{7,}$/.test(value.trim());
+      }
+    };
+
+    function setFieldError(field, message) {
+      field.classList.toggle("error", Boolean(message));
+      const errorText = field.querySelector(".error-text");
+      if (errorText) {
+        errorText.textContent = message || "";
+      }
+    }
+
+    function validateInput(input) {
+      const field = input.closest(".field");
+      if (!field) return true;
+
+      if (input.type === "checkbox" && input.name === "platforms") {
+        const hasSelection = Array.from(platformCheckboxes).some((checkbox) => checkbox.checked);
+        setFieldError(field, hasSelection ? "" : "Select at least one platform.");
+        return hasSelection;
+      }
+
+      if (input.type === "radio" && input.name === "businessService") {
+        return validateBusinessServiceGroup();
+      }
+
+      const value = input.value.trim();
+      let message = "";
+
+      if (input.hasAttribute("required") && !value) {
+        message = "This field is required.";
+      } else if (input.type === "email" && value && !validators.email(value)) {
+        message = "Enter a valid email.";
+      } else if (input.type === "tel" && value && !validators.phone(value)) {
+        message = "Enter a valid phone number.";
+      }
+
+      setFieldError(field, message);
+      return !message;
+    }
+
+    function validatePlatformGroup(form) {
+      const platformField = form.querySelector(".platform-group");
+      if (!platformField) return true;
+
+      const hasSelection = Array.from(platformCheckboxes).some((checkbox) => checkbox.checked);
+      setFieldError(platformField, hasSelection ? "" : "Select at least one platform.");
+      return hasSelection;
+    }
+
+    allForms.forEach((form) => {
+      const inputs = form.querySelectorAll("input, textarea, select");
+      const successMessage = form.querySelector(".success-message");
+
+      inputs.forEach((input) => {
+        input.addEventListener("blur", () => validateInput(input));
+        input.addEventListener("input", () => {
+          if (input.closest(".field")?.classList.contains("error")) {
+            validateInput(input);
+          }
+        });
+      });
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        let isValid = true;
+        if (!validatePlatformGroup(form)) {
+          isValid = false;
+        }
+        if (form.dataset.formType === "business") {
+          const flow = getBusinessFlow();
+          flow.forEach((stepName) => {
+            const step = form.querySelector(`[data-business-step="${stepName}"]`);
+            step?.querySelectorAll("input, textarea, select").forEach((input) => {
+              if (!validateInput(input)) {
+                isValid = false;
+              }
+            });
+          });
+          if (!validateBusinessServiceGroup()) {
+            isValid = false;
+          }
+        } else {
+          inputs.forEach((input) => {
+            if (!validateInput(input)) {
+              isValid = false;
+            }
+          });
+        }
+
+        if (!isValid) {
+          const firstError = form.querySelector(".field.error input, .field.error textarea, .field.error select");
+          firstError?.focus();
+          if (successMessage) {
+            successMessage.classList.remove("show");
+            successMessage.textContent = "";
+          }
+          return;
+        }
+
+        if (successMessage) {
+          if (form.dataset.formType === "business") {
+            successMessage.textContent = "Your business details have been submitted.";
+          } else if (form.dataset.formType === "creator") {
+            successMessage.textContent = "Your creator details have been submitted.";
+          } else {
+            successMessage.textContent = "Your message has been sent.";
+          }
+          successMessage.classList.add("show");
+        }
+
+        form.reset();
+        form.querySelectorAll(".field").forEach((field) => setFieldError(field, ""));
+        if (form.dataset.formType === "creator") {
+          updatePlatformCards();
+          setTimeout(() => {
+            closeCreatorModal();
+          }, 900);
+        } else if (form.dataset.formType === "business") {
+          resetBusinessFlow();
+          setTimeout(() => {
+            closeBusinessModal();
+          }, 900);
+        }
+      });
+    });
+
+    updatePlatformCards();
+    renderBusinessStep();
+  </script>
+</body>
+</html>
